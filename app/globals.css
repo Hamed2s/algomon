@@ -87,6 +87,22 @@ a:hover .row-name,a:hover .top-name,a:hover .idea-title{color:var(--act)}
 .kv{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--ln)}
 .kv b{font-size:17px}
 
+.h1.mid{font-size:clamp(36px,5cqw,72px);line-height:1.25}
+.hero-text.narrow{max-width:460px}
+.form{display:flex;flex-direction:column;gap:18px}
+.field label{display:block;font-size:13px;color:var(--mu)}
+.inp{width:100%;font:inherit;font-size:18px;min-height:48px;padding:8px 4px;color:var(--tx);background:var(--bg);border:0;border-bottom:2px solid var(--ln)}
+.inp:focus{border-bottom-color:var(--act);outline:0}
+.inp[aria-invalid]{border-bottom-color:#ef5350}
+.err{font-size:15px;font-weight:700;color:#ef5350}
+:root[data-theme="light"] .err{color:#b3261e}
+.ok{font-size:15px;font-weight:700;color:#26a69a}
+:root[data-theme="light"] .ok{color:#0b6b60}
+.btn[disabled]{opacity:.6;cursor:default}
+.check{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--ln);min-height:44px}
+.check input{width:22px;height:22px;margin-top:4px;accent-color:var(--amber)}
+.check span{display:flex;flex-direction:column}
+
 /* controls */
 .tabs{display:flex;flex-wrap:wrap;gap:4px 28px}
 .tab{display:inline-block;border-bottom:2px solid transparent;padding:10px 2px;min-height:44px;color:var(--mu);font-weight:700;font-size:18px}

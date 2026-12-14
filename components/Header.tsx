@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { currentUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import ThemeToggle from './ThemeToggle';
 
@@ -10,7 +11,7 @@ const NAV = [
 ];
 
 export default async function Header() {
-  const { rows } = await db().query('select catalog_id, slug, title from subgroups order by catalog_id, position');
+  const [{ rows }, user] = await Promise.all([db().query('select catalog_id, slug, title from subgroups order by catalog_id, position'), currentUser()]);
   return (
     <header className="site-header">
       <div className="bar">
@@ -30,7 +31,7 @@ export default async function Header() {
         <Link href="/" dir="ltr" className="logo">AlgoMon</Link>
         <div className="acct">
           <ThemeToggle />
-          <Link href="/login" className="acct-link">ورود / ثبت‌نام</Link>
+          {user ? <Link href="/panel" className="acct-link">پنل من</Link> : <Link href="/login" className="acct-link">ورود / ثبت‌نام</Link>}
         </div>
       </div>
     </header>
